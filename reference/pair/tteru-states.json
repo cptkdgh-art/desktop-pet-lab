@@ -1,0 +1,8 @@
+{"states":{
+"idle":{"frames":4,"fps":4,"loop":true,"action":"front view standing idle: round body squashes and stretches slightly like breathing, one blink in frame 3, flippers twitch; feet planted"},
+"walk":{"frames":6,"fps":8,"loop":true,"action":"side view facing right, waddle walk cycle in place: body tilts left and right, tiny alternating orange feet steps, flippers out for balance; frame 6 leads back into frame 1"},
+"slide":{"frames":4,"fps":8,"loop":true,"action":"side view facing right, lying on its belly sliding forward like a penguin toboggan, flippers back, happy face, small ice sparkles behind"},
+"jump":{"frames":4,"fps":8,"loop":false,"action":"front view happy jump: crouch squash, leap up with flippers raised and joyful open beak, peak in the air, land squashed"},
+"sleep":{"frames":4,"fps":3,"loop":true,"action":"sitting front view, eyes closed sleeping, head nodding slowly, a snot bubble grows and shrinks"},
+"drag":{"frames":4,"fps":8,"loop":true,"action":"lifted up into the air, front view, flippers flapping frantically, feet dangling, surprised face with a sweat drop"}
+}}

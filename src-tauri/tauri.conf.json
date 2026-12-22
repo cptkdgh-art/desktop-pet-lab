@@ -1,0 +1,31 @@
+{
+  "productName": "Moka Pet Lab",
+  "version": "0.1.0",
+  "identifier": "dev.example.mokapetlab",
+  "build": { "frontendDist": "../web" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{
+      "label": "pet",
+      "title": "Moka Pet Lab",
+      "url": "index.html",
+      "transparent": true,
+      "decorations": false,
+      "shadow": false,
+      "alwaysOnTop": true,
+      "skipTaskbar": true,
+      "resizable": false,
+      "focus": false,
+      "visible": false
+    }],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'",
+      "capabilities": [{
+        "identifier": "pet-events",
+        "windows": ["pet"],
+        "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+      }]
+    }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.png", "icons/icon.ico"] }
+}

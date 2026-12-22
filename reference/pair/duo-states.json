@@ -1,0 +1,6 @@
+{"states":{
+"head_idle":{"frames":4,"fps":4,"loop":true,"action":"front view: she stands idle breathing gently with Tteru sitting on top of her head; Tteru sways and blinks, she smiles and blinks once; feet planted"},
+"head_walk":{"frames":6,"fps":8,"loop":true,"action":"side view facing right: she walks a cute chibi walk cycle in place carrying Tteru on top of her head; Tteru bobs with each step and holds on with its flippers; frame 6 leads back into frame 1"},
+"hug":{"frames":4,"fps":4,"loop":true,"action":"front view: she hugs Tteru against her chest and sways gently side to side with eyes closed happily, Tteru snuggles"},
+"sleep":{"frames":4,"fps":3,"loop":true,"action":"both sitting on the ground front view and dozing: she sits with gown spread and head tilted, eyes closed, Tteru sits in her lap sleeping with a snot bubble growing and shrinking"}
+}}

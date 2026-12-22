@@ -1,0 +1,11 @@
+{
+ "name":"모카","buddy":"콩","mode":"together","size":1,"flip":true,
+ "lines":{"icy":["우편물이 왔어!"],"tteru":["삐약!"]},
+ "art":{
+  "icy":{"idle":"fox.png","walk":{"file":"fox-walk.png","frames":6,"fps":8}},
+  "tteru":{"idle":"bird.png","jump":{"file":"bird-jump.png","frames":4,"fps":8}},
+  "duo":{"hug":{"file":"hug.png","frames":4,"fps":4}}
+ },
+ "quiet":["23:00","07:00"],
+ "reminders":[{"time":"15:00","days":[1,2,3,4,5],"text":"스트레칭할 시간이에요."}]
+}

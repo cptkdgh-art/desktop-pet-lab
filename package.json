@@ -1,0 +1,17 @@
+{
+  "name": "moka-desktop-pet-lab",
+  "version": "0.1.0",
+  "description": "A desktop pet workshop with solo, follower and paired sprites",
+  "private": true,
+  "main": "desktop.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tools/logic.test.cjs",
+    "smoke": "electron . --pet-smoke",
+    "pack:win": "electron-packager . MokaPet --platform=win32 --arch=x64 --asar --out=release --ignore=\"^/(reference|tools|docs|src-tauri|release|examples|agents|SKILL.md|README.md)(/|$)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "나만의 데스크톱 펫 만들기"
+  short_description: "내 그림으로 데스크톱 펫을 만들고 연결 동작과 알림까지 검증해요"
+  default_prompt: "$desktop-pet-lab 이 그림으로 내 데스크톱 펫을 만들어 줘. 필요한 것만 물어보고 실행해서 확인해 줘."

@@ -1,0 +1,8 @@
+{"states":{
+"idle":{"frames":4,"fps":4,"loop":true,"action":"front view standing idle: subtle breathing (shoulders and hair rise and fall slightly) and one blink in frame 3; feet stay planted, same position"},
+"walk":{"frames":6,"fps":8,"loop":true,"action":"side view facing right, cute chibi walk cycle in place: alternating small steps, gown and long hair sway, arms swing gently; frame 6 leads back into frame 1"},
+"wave":{"frames":4,"fps":6,"loop":false,"action":"front view, friendly hand wave with her right hand raised, happy open-mouth smile; feet stay planted"},
+"dance":{"frames":6,"fps":8,"loop":true,"action":"front view, cute little dance: sway hips left and right, arms up in a playful pose, small hop, gown and hair swing; frame 6 leads back into frame 1"},
+"sit":{"frames":4,"fps":4,"loop":true,"action":"sitting on the ground front view with the gown spread around her, gently swaying her head side to side and smiling; one blink"},
+"drag":{"frames":4,"fps":6,"loop":true,"action":"lifted up into the air as if picked up by the scruff, front view, legs dangling and kicking, surprised flustered face, hair and gown hanging down"}
+}}
