@@ -4,7 +4,15 @@
 
 > https://github.com/cptkdgh-art/desktop-pet-lab 의 SKILL.md를 읽고, 첨부한 그림으로 내 데스크톱 펫을 만들어 줘. 필요한 것만 물어보고, 내 캐릭터가 움직이는 첫 화면을 보여 준 뒤 실행까지 확인해 줘.
 
-[스킬 ZIP 받기](https://github.com/cptkdgh-art/desktop-pet-lab/releases/latest/download/desktop-pet-lab.zip) · [AI용 제작 지침](SKILL.md) · [그림 한 장으로 시작하기](docs/FROM_IMAGE.md)
+[Windows 경량판 받기](https://github.com/cptkdgh-art/desktop-pet-lab/releases/latest/download/MokaPet-Windows-x64.zip) · [AI용 스킬 ZIP](https://github.com/cptkdgh-art/desktop-pet-lab/releases/latest/download/desktop-pet-lab.zip) · [AI용 제작 지침](SKILL.md)
+
+## 내 그림을 지금 바로 띄우기
+
+1. Windows x64에서 위 경량판 ZIP을 풀어 주세요. Microsoft Edge WebView2가 필요합니다.
+2. 그림을 **pet.png**라는 이름으로 복사해 **MokaPet.exe** 옆에 넣으세요. 옆에 **buddy.png**를 추가하면 친구가 따라옵니다.
+3. **MokaPet.exe**를 실행하세요. 종료는 펫이나 트레이 아이콘을 우클릭하면 됩니다.
+
+그림 없이 열면 모카와 콩이 나옵니다. AI가 만든 여러 동작과 대사, 알림은 같은 폴더의 **pet.json** 하나로 교체할 수 있습니다. [경량판 제작법과 사용법](docs/LITE.md)에서 자세히 설명합니다.
 
 ![모카와 콩의 미리보기](docs/demo.png)
 
@@ -24,7 +32,7 @@
 
 > 이 둘이 걸어 다니다가 만나면 안아 주게 해 줘. 예시로 먼저 동작을 보여 주고, 추가로 필요한 그림은 어떤 구도인지 알려 줘.
 
-## 직접 실행하기
+## 소스에서 직접 실행하기
 
 Windows x64와 Node.js 22.12 이상에서 터미널을 이 폴더에 엽니다. 한 장으로 첫 결과를 만드는 과정에는 인터넷이나 npm 설치가 필요 없습니다.
 
@@ -59,4 +67,4 @@ npm start
 
 기존 두 제품에서 발췌한 코드와 교육용으로 손본 공통 엔진, 새로 만든 그림과 앱 셸을 담았습니다. 기존 캐릭터 원화, 설치 파일, 개인 설정과 실제 방송 연결은 포함하지 않습니다. 사용자 그림과 알림은 개인용 생성본에 들어갑니다. **그 폴더를 공개 저장소에 올리면 그림과 일정도 노출될 수 있습니다.**
 
-브라우저 미리보기와 Windows x64 Electron 앱을 시험했습니다. 선택 사항인 Tauri 앱은 빌드와 실행을 검증하지 못했습니다. 이 저장소의 코드·문서·샘플에는 별도 라이선스를 아직 지정하지 않았습니다.
+Windows x64용 경량판은 Tauri와 WebView2를 사용합니다. 소스에는 브라우저 미리보기와 Electron 예제도 들어 있습니다. 코드·문서·샘플의 별도 라이선스는 아직 지정하지 않았습니다.

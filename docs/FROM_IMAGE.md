@@ -68,4 +68,6 @@ AI가 완성한 행만 아래 설정에 넣어 개인 작업 폴더의 pet.json�
 }
 ```
 
-저장소 루트에서 `node tools/create.cjs --config ../inputs/pet.json --out ../my-pet-animated`를 실행한다. 두 명이면 [pair.json](../examples/pair.json), 알림이 있으면 [시간 설정](REMINDERS.md)을 합친다. 새 앱을 열고 [장면별 검사](CHECK.md)를 거친 뒤 사용자에게 첫 화면과 실행 경로를 준다. 마지막에 원화에서 지킨 특징, 새로 그린 컷, 실제 실행한 기능, 미완료 항목을 분리해서 설명한다.
+Windows [경량판](LITE.md)이라면 저장소 루트에서 `node tools/create.cjs --lite --config ../inputs/pet.json --out ../my-pet-animated`를 실행한다. 입력 JSON은 원화의 위치를 가리킨다. 출력 폴더에 새로 생성된 pet.json은 실제 그림을 담고 있으므로 이 파일을 MokaPet.exe 옆에 둔다. 웹 미리보기나 소스 프로젝트가 필요하면 --lite를 빼고 새 경로에 생성한다.
+
+두 명이면 [pair.json](../examples/pair.json), 알림이 있으면 [시간 설정](REMINDERS.md)을 합친다. 새 앱을 열고 [장면별 검사](CHECK.md)를 거친 뒤 사용자에게 첫 화면과 실행 경로를 준다. 마지막에 원화에서 지킨 특징, 새로 그린 컷, 실제 실행한 기능, 미완료 항목을 분리해서 설명한다.

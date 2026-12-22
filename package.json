@@ -1,6 +1,6 @@
 {
   "name": "moka-desktop-pet-lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A desktop pet workshop with solo, follower and paired sprites",
   "private": true,
   "main": "desktop.cjs",

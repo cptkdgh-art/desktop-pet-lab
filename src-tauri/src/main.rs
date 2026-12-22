@@ -1,15 +1,66 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use std::{thread, time::Duration};
+use std::{fs, thread, time::Duration};
 use tauri::{
     menu::{Menu, MenuBuilder},
     tray::TrayIconBuilder,
     Emitter, Manager, State, WebviewWindow, Wry,
 };
 
+fn smoke() -> bool {
+    std::env::args_os().any(|s| s == "--pet-smoke")
+}
+
+// Only these three optional files beside the executable are exposed to the webview.
+#[tauri::command]
+fn local_asset(name: String) -> Result<tauri::ipc::Response, String> {
+    let limit = match name.as_str() {
+        "pet.png" | "buddy.png" => 16 * 1024 * 1024,
+        "pet.json" => 46 * 1024 * 1024,
+        _ => return Err("허용되지 않은 파일".into()),
+    };
+    let file = std::env::current_exe()
+        .map_err(|e| e.to_string())?
+        .with_file_name(&name);
+    let info = match fs::symlink_metadata(&file) {
+        Ok(info) => info,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            return Ok(tauri::ipc::Response::new(Vec::<u8>::new()))
+        }
+        Err(e) => return Err(e.to_string()),
+    };
+    if !info.is_file() || info.len() == 0 || info.len() > limit {
+        return Err(format!("{name} 파일과 크기를 확인하세요."));
+    }
+    let data = fs::read(file).map_err(|e| e.to_string())?;
+    if name.ends_with(".png") && !data.starts_with(b"\x89PNG\r\n\x1a\n") {
+        return Err(format!("{name} 파일이 PNG가 아닙니다."));
+    }
+    Ok(tauri::ipc::Response::new(data))
+}
+
+#[tauri::command]
+fn smoke_mode() -> bool {
+    smoke()
+}
+
+#[tauri::command]
+fn smoke_result(app: tauri::AppHandle, ok: bool, source: String) {
+    if smoke() {
+        let expected = std::env::var("PET_EXPECT").unwrap_or_default();
+        app.exit(if ok && (expected.is_empty() || expected == source) {
+            0
+        } else {
+            1
+        });
+    }
+}
+
 #[tauri::command]
 fn set_ignore(window: WebviewWindow, ignore: bool) -> Result<(), String> {
-    window.set_ignore_cursor_events(ignore).map_err(|e| e.to_string())
+    window
+        .set_ignore_cursor_events(ignore)
+        .map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -22,23 +73,52 @@ fn show_menu(window: WebviewWindow, menu: State<'_, Menu<Wry>>) -> Result<(), St
 fn watch_cursor(pet: WebviewWindow) {
     thread::spawn(move || loop {
         thread::sleep(Duration::from_millis(33));
-        let Ok(origin) = pet.inner_position() else { break };
+        let Ok(origin) = pet.inner_position() else {
+            break;
+        };
         let (Ok(p), Ok(scale)) = (pet.cursor_position(), pet.scale_factor()) else {
             continue;
         };
-        let xy = [(p.x - f64::from(origin.x)) / scale, (p.y - f64::from(origin.y)) / scale];
+        let xy = [
+            (p.x - f64::from(origin.x)) / scale,
+            (p.y - f64::from(origin.y)) / scale,
+        ];
         let _ = pet.emit("cursor", xy);
     });
 }
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![set_ignore, show_menu])
+        .invoke_handler(tauri::generate_handler![
+            set_ignore,
+            show_menu,
+            local_asset,
+            smoke_mode,
+            smoke_result
+        ])
         .setup(|app| {
             let pet = app.get_webview_window("pet").ok_or("펫 창이 없습니다")?;
-            let primary = pet.primary_monitor()?.ok_or("주 모니터를 찾을 수 없습니다")?;
-            pet.set_position(primary.work_area().position)?;
-            pet.set_size(primary.work_area().size)?;
+            let primary = pet
+                .primary_monitor()?
+                .ok_or("주 모니터를 찾을 수 없습니다")?;
+            if smoke() {
+                pet.set_position(tauri::PhysicalPosition::new(-30000, -30000))?;
+                pet.set_size(tauri::LogicalSize::new(820, 640))?;
+                let handle = app.handle().clone();
+                thread::spawn(move || {
+                    thread::sleep(Duration::from_secs(35));
+                    handle.exit(2);
+                });
+            } else {
+                pet.set_position(tauri::PhysicalPosition::new(
+                    primary.work_area().position.x,
+                    primary.work_area().position.y,
+                ))?;
+                pet.set_size(tauri::PhysicalSize::new(
+                    primary.work_area().size.width,
+                    primary.work_area().size.height,
+                ))?;
+            }
             pet.set_ignore_cursor_events(true)?;
 
             let menu = MenuBuilder::new(app)
@@ -49,7 +129,11 @@ fn main() {
                 .text("quit", "종료")
                 .build()?;
             TrayIconBuilder::with_id("moka")
-                .icon(app.default_window_icon().ok_or("아이콘이 없습니다")?.clone())
+                .icon(
+                    app.default_window_icon()
+                        .ok_or("아이콘이 없습니다")?
+                        .clone(),
+                )
                 .tooltip("Moka Pet Lab")
                 .menu(&menu)
                 .build(app)?;

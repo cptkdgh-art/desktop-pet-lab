@@ -1,5 +1,6 @@
 node_modules/
 target/
+src-tauri/gen/
 release/
 *.log
 .env*
@@ -12,5 +13,8 @@ release/
 .DS_Store
 Thumbs.db
 web/local/
+pet.json
+pet.png
+buddy.png
 .playwright/
 __pycache__/

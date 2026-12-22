@@ -1,7 +1,7 @@
 {
   "productName": "Moka Pet Lab",
-  "version": "0.1.0",
-  "identifier": "dev.example.mokapetlab",
+  "version": "0.2.0",
+  "identifier": "io.github.cptkdgh-art.desktop-pet-lab",
   "build": { "frontendDist": "../web" },
   "app": {
     "withGlobalTauri": true,

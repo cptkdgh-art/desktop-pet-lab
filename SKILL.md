@@ -21,7 +21,9 @@ description: Make a working personalized desktop pet from a user's character ima
 
 - **그림만 건네받으면 [한 장으로 만드는 실제 순서](docs/FROM_IMAGE.md)를 먼저 읽는다.** 필요한 동작을 설계하고 이미지 제작 도구가 있으면 AI가 직접 프레임을 만들고 검사한다. 사용자가 원화 외에 설정 파일이나 스프라이트를 준비할 필요가 없도록 한다. 일반적인 움직이는 펫 요청에서 정지 그림을 옮기는 버전은 첫 시안이다.
 - 새 출력 폴더를 선택한다. 원본, 사용자가 쓰는 펫과 설정을 보존한다. 공개용 스킬 폴더에는 사용자 그림을 넣지 않는다. 사용자 자료를 외부 서비스에 보내거나 저장소를 공개하려면 그 작업의 허가가 별도로 필요하다.
-- Windows와 Node.js 22.12 이상을 기본 경로로 삼는다. 브라우저만 사용할 수 있으면 먼저 HTML 시안을 전달한다. Rust를 이미 쓰거나 경량 앱을 원하면 [docs/SHELLS.md](docs/SHELLS.md)의 Tauri 경로를 검토한다.
+- **Windows x64에서 바로 쓰고 싶다면 [경량판](docs/LITE.md)을 먼저 쓴다.** 공식 저장소의 [릴리스](https://github.com/cptkdgh-art/desktop-pet-lab/releases/latest)에서 MokaPet-Windows-x64.zip을 받아 해시와 출처를 확인한다. 새 폴더에 압축을 풀고 같은 폴더에 사용자 PNG를 pet.png로 복사한다. 친구가 있으면 buddy.png도 둔다. 사용자가 시안까지만 요청했다면 실행 파일을 받지 않고 아래 브라우저 경로를 쓴다.
+- 이름·대사·시간표·애니메이션을 넣는다면 Node.js 22.12 이상으로 `node tools/create.cjs --lite --config ../inputs/pet.json --out ../my-pet`를 실행하고 새 폴더의 pet.json 옆에 같은 릴리스의 MokaPet.exe를 둔다. 프로필에는 그림이 포함되며 PNG보다 우선한다. 이 방식으로는 npm 설치와 Rust 빌드를 생략한다. 샘플 설정은 [examples/pair.json](examples/pair.json)을 사용한다.
+- **브라우저 미리보기나 앱 자체를 수정하는 작업**에는 아래 일반 프로젝트 생성 경로를 사용한다.
 - 아래 명령을 이 폴더에서 **AI가 실행한다**. 파일은 실제 제공받은 경로로 바꾼다. 한 장이면 한 마리, 두 장이면 두 마리가 만들어진다. 그림 없이 예제만 확인하려면 `--image`와 `--name`을 뺀다.
 
 ```sh
@@ -39,6 +41,6 @@ node tools/create.cjs --out ../my-pet --image "./pet.png" --name "보리"
 
 ## 4. 실행, 수정, 인계
 
-생성본 폴더에서 `node --test tools/logic.test.cjs`를 실행한다. 데스크톱이 목표라면 환경과 권한을 확인해 `npm ci`, `npm run smoke`, `npm start` 순으로 확인한다. Windows 배포 요청이면 `npm run pack:win` 후 release 안의 앱 폴더 전체가 필요하다. 사용자 환경에서 실행할 수 없으면 소스와 로컬 HTML, 정확한 실패 지점을 함께 제공한다.
+경량판은 최종 폴더의 MokaPet.exe를 `--pet-smoke`로 실행하고 종료 코드 0을 확인한다. 이어서 인자 없이 실행해 화면과 트레이를 확인한다. 일반 프로젝트는 생성본 폴더에서 `node --test tools/logic.test.cjs`를 실행한다. Electron이 필요하면 `npm ci`, `npm run smoke`, `npm start` 순으로 확인한다. Electron 배포에는 `npm run pack:win` 후 release 안의 앱 폴더 전체가 필요하다. 사용자 환경에서 실행할 수 없으면 소스와 로컬 HTML, 정확한 실패 지점을 함께 제공한다.
 
 [docs/CHECK.md](docs/CHECK.md)의 항목 중 요청 기능에 해당하는 것만 확인한다. 실패하면 문제를 고치고 같은 동작을 재시험한다. 결과에는 실행 경로, 조작과 종료법, 수정할 설정 파일, 검증한 동작과 미검증 사항을 구분해 적는다. 다른 AI에 인계할 때는 사용자 결정과 남은 작업을 사용자 폴더에 남긴다. 개인 그림이나 알림 내용을 공유용 예제에 포함하지 않는다.

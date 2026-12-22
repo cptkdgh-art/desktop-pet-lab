@@ -4,6 +4,8 @@
 
 | 실행 위치와 명령 | 확인할 수 있는 범위 |
 |---|---|
+| 원본에서 `node --test tools/lite.test.cjs` | 경량 프로필의 그림, 알림, 원본 보호 |
+| 원본에서 `python -B tools/lite_test.py 실행파일경로` | 경량 실행 파일의 기본 샘플, PNG 한 장과 두 장, JSON 프로필, 잘못된 PNG 거절 |
 | 원본 또는 개인 프로젝트에서 `node --test tools/logic.test.cjs` | 에스키 이동 거리, 행동·입력 영역, 일회성·주간 예약 처리, 새 로컬 일정의 일주일 전체와 중복·자정 경계 |
 | 원본에서 `python -I -B tools/preview_test.py` | Python Playwright와 Chromium이 이미 있을 때 실행한다. 임시 폴더에서 샘플 그림을 뽑아 단독·2인 프로젝트를 만들고 브라우저 125% 배율에서 시험한다. |
 | npm ci 후 `npm run smoke` | 숨긴 Electron 창에서 투명 픽셀, 캐릭터 픽셀, 말풍선, 포옹 그림이 있을 때 합류와 분리 |

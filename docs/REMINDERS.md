@@ -1,5 +1,7 @@
 # 말풍선 알림 설정
 
+[경량판](LITE.md)에서는 아래 생성 명령에 `--lite`를 추가한다. 만들어진 pet.json을 MokaPet.exe 옆에 넣고 앱을 재시작한다. 이때 미리보기용 HTML은 생성되지 않는다.
+
 이 예제의 알림은 펫이 켜져 있는 동안 컴퓨터의 현지 시각을 쓴다. 웹 미리보기에서는 **알림 시험**으로 첫 문구를 확인한다. 아무 예약이 없을 때 나오는 물 한 잔 문구는 시험용이다. 자동 예약, 시작 프로그램, Windows 배너, 소리와 방송 조회는 기본으로 꺼져 있다. 여기서는 로컬 말풍선 예약만 구현했다.
 
 ## 매일 같은 시간에 알리기
@@ -28,7 +30,7 @@ node tools/create.cjs --image examples/fox.png --name 모카 --time 15:00 --mess
 }
 ```
 
-3. 저장소 폴더에서 아래 명령을 실행한다. --config를 쓸 때는 --out만 함께 쓴다.
+3. 저장소 폴더에서 아래 명령을 실행한다. --config와 --out을 함께 쓴다. 경량 프로필만 필요하면 --lite를 추가한다.
 
 ```sh
 node tools/create.cjs --config ../inputs/night.json --out ../night-pet

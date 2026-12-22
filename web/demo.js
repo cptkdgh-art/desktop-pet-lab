@@ -97,12 +97,20 @@ function badge(){
 }
 window.petIcon=badge;
 function report(e){$('#error').textContent=String(e.message||e);console.error(e)}
+let liteSource='default';
 async function boot(){
+ if(window.pet.loadLocal){
+  const result=await window.pet.loadLocal(settings);
+  settings=result.profile;liteSource=result.source;
+ }
  PetAlarm.validate(settings);resize();
  await loadCast(settings.art);
+ for(const role of Object.values(settings.art))for(const row of Object.values(role)){
+  if(row.src.startsWith('blob:'))URL.revokeObjectURL(row.src);
+ }
  window.addEventListener('resize',resize);
- window.pet.onMode(chooseMode);
- window.pet.onCursor((x,y)=>{cursor={x,y};if(!drag)setInteractive(Boolean(actorAt(x,y)))});
+ await window.pet.onMode(chooseMode);
+ await window.pet.onCursor((x,y)=>{cursor={x,y};if(!drag)setInteractive(Boolean(actorAt(x,y)))});
  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>chooseMode(b.dataset.mode);
  for(const b of document.querySelectorAll('[data-act]'))b.onclick=()=>demo(b.dataset.act);
  if(inStudio){
@@ -145,3 +153,18 @@ window.checkPet=async()=>{
  }
  return 'ok';
 };
+if(window.__TAURI__){
+ const invoke=window.__TAURI__.core.invoke;
+ invoke('smoke_mode').then(async testing=>{
+  if(!testing)return;
+  try{
+   await window.labReady;
+   await window.checkPet();
+   await window.pet.setIgnoreMouse(true);
+   await invoke('smoke_result',{ok:true,source:liteSource});
+  }catch(e){
+   report(e);
+   await invoke('smoke_result',{ok:false,source:liteSource});
+  }
+ });
+}
