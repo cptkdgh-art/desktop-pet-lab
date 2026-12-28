@@ -6,7 +6,8 @@
   "main": "desktop.cjs",
   "scripts": {
     "start": "electron .",
-    "test": "node --test tools/logic.test.cjs",
+    "test": "node --test tools/logic.test.cjs tools/lite.test.cjs tools/state-machine.test.cjs tools/alarm.test.cjs",
+    "test:e2e": "python3 -B tools/e2e_test.py",
     "smoke": "electron . --pet-smoke",
     "pack:win": "electron-packager . MokaPet --platform=win32 --arch=x64 --asar --out=release --ignore=\"^/(reference|tools|docs|src-tauri|release|examples|agents|SKILL.md|README.md)(/|$)\""
   },

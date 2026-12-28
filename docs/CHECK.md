@@ -4,10 +4,10 @@
 
 | 실행 위치와 명령 | 확인할 수 있는 범위 |
 |---|---|
-| 원본에서 `node --test tools/lite.test.cjs` | 경량 프로필의 그림, 알림, 원본 보호 |
+| 원본에서 `npm test` | `logic.test.cjs`, `lite.test.cjs`, `state-machine.test.cjs`, `alarm.test.cjs`를 차례로 실행해 경량 프로필, 기존 동작, 상태 머신의 모든 전이, 프로필 검증과 알림 중복 방지를 확인한다. 외부 테스트 의존성은 없다. |
 | 원본에서 `python -B tools/lite_test.py 실행파일경로` | 경량 실행 파일의 기본 샘플, PNG 한 장과 두 장, JSON 프로필, 잘못된 PNG 거절 |
-| 원본 또는 개인 프로젝트에서 `node --test tools/logic.test.cjs` | 에스키 이동 거리, 행동·입력 영역, 일회성·주간 예약 처리, 새 로컬 일정의 일주일 전체와 중복·자정 경계 |
-| 원본에서 `python -I -B tools/preview_test.py` | Python Playwright와 Chromium이 이미 있을 때 실행한다. 임시 폴더에서 샘플 그림을 뽑아 단독·2인 프로젝트를 만들고 브라우저 125% 배율에서 시험한다. |
+| 원본에서 `python3 -B tools/e2e_test.py` 또는 `npm run test:e2e` | Python Playwright와 Chromium이 이미 있을 때 독립 실행형 `web/index.html`의 걷기, 클릭, 분노, 드래그, 모드, 합본과 시험 알림을 임시 폴더에서 확인한다. |
+| 원본에서 `python3 -B tools/preview_test.py` | Python Playwright와 Chromium이 이미 있을 때 실행한다. 임시 폴더에서 샘플 그림을 뽑아 단독·2인 프로젝트를 만들고 브라우저 125% 배율에서 시험한다. |
 | npm ci 후 `npm run smoke` | 숨긴 Electron 창에서 투명 픽셀, 캐릭터 픽셀, 말풍선, 포옹 그림이 있을 때 합류와 분리 |
 | Windows 앱 폴더에서 `MokaPet.exe --pet-smoke` | 포장한 실행 파일이 같은 시험을 수행한다. 프로세스 종료를 기다려 종료 코드 0인지 본다. |
 

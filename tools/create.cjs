@@ -1,7 +1,7 @@
 // No package installation or network required. Work only in a new destination.
 const fs=require('node:fs'), path=require('node:path');
 const {parseArgs}=require('node:util');
-const {validate}=require('../web/alarm.js');
+const {validateProfile}=require('../web/profile-schema.js');
 const root=path.resolve(__dirname,'..');
 const {values:v}=parseArgs({options:{lite:{type:'boolean'},...Object.fromEntries(['image','buddy','name','friend','out','config','message','time'].map(k=>[k,{type:'string'}]))}});
 if(!v.out)throw Error('예: node tools/create.cjs --out ../my-pet --image fox.png --name 보리');
@@ -43,7 +43,7 @@ const p={name,buddy,mode:c.mode||(custom&&!art.tteru?'icy':'together'),size:c.si
 if(!['icy','tteru','together'].includes(p.mode)||custom&&!art.tteru&&p.mode!=='icy')throw Error('역할과 모드를 확인하세요.');
 if(!Number.isFinite(p.size)||p.size<.5||p.size>2||typeof p.flip!=='boolean')throw Error('size 0.5~2, flip true 또는 false');
 if([name,buddy].some(x=>typeof x!=='string'||x.length>24)||Object.values(p.lines).some(a=>!Array.isArray(a)||a.some(x=>typeof x!=='string'||x.length>60)))throw Error('이름 또는 대사 형식을 확인하세요.');
-validate(p);
+validateProfile(p);
 if(v.lite){
  const data=JSON.stringify(p);
  if(Buffer.byteLength(data)>46*1024*1024)throw Error('경량판 프로필은 46 MiB 이하여야 합니다.');
@@ -53,7 +53,7 @@ if(v.lite){
  process.exit(0);
 }
 fs.mkdirSync(out,{recursive:true});
-for(const file of ['package.json','package-lock.json','desktop.cjs','preload.cjs','web','src-tauri','tools/logic.test.cjs','reference/esky','.gitignore']){
+for(const file of ['package.json','package-lock.json','desktop.cjs','preload.cjs','web','src-tauri','tools','examples','reference/esky','.gitignore']){
  const src=path.join(root,file);
  fs.cpSync(src,path.join(out,file),{recursive:true,filter:q=>!['node_modules','target','gen','local'].includes(path.basename(q))});
 }
