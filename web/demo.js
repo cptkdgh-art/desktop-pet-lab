@@ -96,13 +96,19 @@ function badge(){
  return o.toDataURL();
 }
 window.petIcon=badge;
-function report(e){$('#error').textContent=String(e.message||e);console.error(e)}
-let liteSource='default';
+function report(e){
+ const message=String(e?.message||e||'알 수 없는 오류');
+ $('#error').textContent=message;
+ if($('#status'))$('#status').textContent=message;
+ console.error(e);
+}
+let liteSource='default',alarmTimer=null;
 async function boot(){
  if(window.pet.loadLocal){
   const result=await window.pet.loadLocal(settings);
   settings=result.profile;liteSource=result.source;
  }
+ PetProfile.validateProfile(settings);
  PetAlarm.validate(settings);resize();
  await loadCast(settings.art);
  for(const role of Object.values(settings.art))for(const row of Object.values(role)){
@@ -111,6 +117,7 @@ async function boot(){
  window.addEventListener('resize',resize);
  await window.pet.onMode(chooseMode);
  await window.pet.onCursor((x,y)=>{cursor={x,y};if(!drag)setInteractive(Boolean(actorAt(x,y)))});
+ await window.pet.onShellError?.(message=>report(new Error(message)));
  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>chooseMode(b.dataset.mode);
  for(const b of document.querySelectorAll('[data-act]'))b.onclick=()=>demo(b.dataset.act);
  if(inStudio){
@@ -126,11 +133,14 @@ async function boot(){
    finally{URL.revokeObjectURL(url);e.target.value=''}
   };
  }else if(settings.reminders.length){
-  const check=()=>{const list=PetAlarm.due(settings,new Date(),localStorage);if(list.length)announce(list.join(' · '))};
-  check();setInterval(check,10000);
+  let storage=null;
+  try{storage=window.localStorage}catch(error){report(new Error('알림 중복 기록을 저장할 수 없어요. 이 실행 중에만 중복을 막습니다.'))}
+  const check=()=>{const list=PetAlarm.due(settings,new Date(),storage);if(list.length)announce(list.join(' · '))};
+  check();alarmTimer=setInterval(check,10000);
  }
  requestAnimationFrame(frame);
 }
+window.addEventListener('beforeunload',()=>{if(alarmTimer!==null)clearInterval(alarmTimer)});
 window.labReady=boot();
 window.labReady.catch(report);
 window.checkPet=async()=>{

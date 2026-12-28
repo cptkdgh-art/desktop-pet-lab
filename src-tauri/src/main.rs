@@ -11,6 +11,17 @@ fn smoke() -> bool {
     std::env::args_os().any(|s| s == "--pet-smoke")
 }
 
+// A loose PNG beside the executable has no mode choices unless buddy.png exists.
+// pet.json may describe either layout, so keep its generated menu available.
+fn likely_pair_profile() -> bool {
+    let Ok(exe) = std::env::current_exe() else {
+        return true;
+    };
+    let json = exe.with_file_name("pet.json");
+    let pet = exe.with_file_name("pet.png");
+    json.is_file() || !pet.is_file() || exe.with_file_name("buddy.png").is_file()
+}
+
 // Only these three optional files beside the executable are exposed to the webview.
 #[tauri::command]
 fn local_asset(name: String) -> Result<tauri::ipc::Response, String> {
@@ -83,7 +94,9 @@ fn watch_cursor(pet: WebviewWindow) {
             (p.x - f64::from(origin.x)) / scale,
             (p.y - f64::from(origin.y)) / scale,
         ];
-        let _ = pet.emit("cursor", xy);
+        if pet.emit("cursor", xy).is_err() {
+            break;
+        }
     });
 }
 
@@ -121,22 +134,31 @@ fn main() {
             }
             pet.set_ignore_cursor_events(true)?;
 
-            let menu = MenuBuilder::new(app)
-                .text("together", "둘이 함께")
-                .text("icy", "주인공")
-                .text("tteru", "친구")
-                .separator()
-                .text("quit", "종료")
-                .build()?;
-            TrayIconBuilder::with_id("moka")
-                .icon(
-                    app.default_window_icon()
-                        .ok_or("아이콘이 없습니다")?
-                        .clone(),
-                )
-                .tooltip("Moka Pet Lab")
-                .menu(&menu)
-                .build(app)?;
+            let builder = MenuBuilder::new(app);
+            let builder = if likely_pair_profile() {
+                builder
+                    .text("together", "둘이 함께")
+                    .text("icy", "주인공")
+                    .text("tteru", "친구")
+                    .separator()
+            } else {
+                builder
+            };
+            let menu = builder.text("quit", "종료").build()?;
+            if !smoke() {
+                if let Some(icon) = app.default_window_icon() {
+                    if let Err(error) = TrayIconBuilder::with_id("moka")
+                        .icon(icon.clone())
+                        .tooltip("Moka Pet Lab")
+                        .menu(&menu)
+                        .build(app)
+                    {
+                        eprintln!("트레이 아이콘을 만들지 못했습니다: {error}");
+                    }
+                } else {
+                    eprintln!("트레이 아이콘을 만들지 못했습니다: 기본 아이콘이 없습니다");
+                }
+            }
             app.manage(menu);
             pet.show()?;
             watch_cursor(pet);
@@ -145,7 +167,9 @@ fn main() {
         .on_menu_event(|app, event| match event.id().as_ref() {
             "quit" => app.exit(0),
             id @ ("together" | "icy" | "tteru") => {
-                let _ = app.emit_to("pet", "mode", id.to_owned());
+                if let Err(error) = app.emit_to("pet", "mode", id.to_owned()) {
+                    eprintln!("모드 변경을 전달하지 못했습니다: {error}");
+                }
             }
             _ => {}
         })
